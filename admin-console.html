@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Model Admin Console — Customer Verification</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --border: #d6dbe6;
+      --text: #1e2432;
+      --muted: #6b7280;
+      --accent: #2b6cb0;
+      --accent-soft: #e8f1ff;
+      --warning: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 32px;
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    main {
+      padding: 32px;
+      display: grid;
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+    }
+
+    .helper {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    .inline {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .warning {
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    button {
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Model Admin Console</h1>
+    <p>Retrieve customer data from the server and verify identity for administrative review.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 class="section-title">Typical verification intake</h2>
+      <p class="helper">
+        Standard admin consoles collect identifiers, contact details, account status, and documentation
+        references before verification. Use the fields below to request or confirm data pulled from
+        the server.
+      </p>
+      <div class="inline">
+        <span class="badge">Lookup</span>
+        <span class="badge">Account Health</span>
+        <span class="badge">KYC / AML Review</span>
+        <span class="badge">Audit Trail</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Customer data request</h2>
+      <p class="helper">Populate these values to fetch customer records from the server.</p>
+      <div class="grid">
+        <div>
+          <label for="customer-id">Customer ID</label>
+          <input id="customer-id" name="customer-id" placeholder="CUST-0002341" />
+        </div>
+        <div>
+          <label for="account-number">Account / Contract #</label>
+          <input id="account-number" name="account-number" placeholder="ACCT-99812" />
+        </div>
+        <div>
+          <label for="region">Region / Jurisdiction</label>
+          <select id="region" name="region">
+            <option>North America</option>
+            <option>EMEA</option>
+            <option>APAC</option>
+            <option>LATAM</option>
+          </select>
+        </div>
+        <div>
+          <label for="lookup-source">Lookup Source</label>
+          <select id="lookup-source" name="lookup-source">
+            <option>Primary CRM</option>
+            <option>Payments Platform</option>
+            <option>Identity Provider</option>
+            <option>Support Portal</option>
+          </select>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button">Fetch Customer Data</button>
+        <button class="secondary" type="button">Clear</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Verification details</h2>
+      <p class="helper">Review and confirm key attributes before approval.</p>
+      <div class="grid">
+        <div>
+          <label for="full-name">Legal name</label>
+          <input id="full-name" name="full-name" placeholder="Jordan Lee" />
+        </div>
+        <div>
+          <label for="dob">Date of birth</label>
+          <input id="dob" name="dob" type="date" />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="jordan.lee@example.com" />
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" placeholder="+1 (555) 555-0134" />
+        </div>
+        <div>
+          <label for="address">Address</label>
+          <input id="address" name="address" placeholder="1200 Market Street, Suite 200" />
+        </div>
+        <div>
+          <label for="status">Account status</label>
+          <select id="status" name="status">
+            <option>Active</option>
+            <option>Pending Review</option>
+            <option>On Hold</option>
+            <option>Closed</option>
+          </select>
+        </div>
+        <div>
+          <label for="document">Primary ID document</label>
+          <input id="document" name="document" placeholder="Passport • 123456789" />
+        </div>
+        <div>
+          <label for="verification">Verification decision</label>
+          <select id="verification" name="verification">
+            <option>Approve</option>
+            <option>Manual Review</option>
+            <option>Reject</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:16px;">
+        <label for="notes">Admin notes</label>
+        <textarea id="notes" name="notes" placeholder="Record verification evidence, timestamps, and reviewer notes."></textarea>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">PII visibility control</h2>
+      <p class="helper">
+        Configure whether personally identifiable information (PII) should be shown to the admin user.
+        <span class="warning">Limit visibility to what is required for the verification task.</span>
+      </p>
+      <div class="grid">
+        <div>
+          <label for="pii-toggle">Show PII to admin</label>
+          <select id="pii-toggle" name="pii-toggle">
+            <option>Yes — show full PII</option>
+            <option>No — redact sensitive fields</option>
+            <option>Partial — mask SSN and DOB</option>
+          </select>
+        </div>
+        <div>
+          <label for="pii-reason">PII access justification</label>
+          <input id="pii-reason" name="pii-reason" placeholder="Required for identity verification" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="section-title">Submission</h2>
+      <div class="grid">
+        <div>
+          <label for="reviewer">Reviewer name</label>
+          <input id="reviewer" name="reviewer" placeholder="Avery Morgan" />
+        </div>
+        <div>
+          <label for="ticket">Audit / ticket ID</label>
+          <input id="ticket" name="ticket" placeholder="TICK-4821" />
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button">Submit Verification</button>
+        <button class="secondary" type="button">Save Draft</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
